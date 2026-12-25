@@ -25,6 +25,10 @@ export function whatsappNumber(value: Json | undefined) {
   return /^[1-9]\d{7,14}$/.test(international) ? international : null;
 }
 
+export function officialWhatsappNumber(value: Json | undefined) {
+  return whatsappNumber(value) ?? whatsappNumber(process.env.ADMIN_WHATSAPP_NUMBER) ?? "6285890044993";
+}
+
 export function whatsappLink(number: string, message: string) {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
@@ -33,7 +37,7 @@ export async function getContactInformation() {
   const settings = await getPublicSettings("contact_info", "whatsapp_admin");
   const contact = settingObject(settings.get("contact_info"));
   const email = settingText(contact.email);
-  const number = whatsappNumber(settings.get("whatsapp_admin")) ?? whatsappNumber(process.env.ADMIN_WHATSAPP_NUMBER);
+  const number = officialWhatsappNumber(settings.get("whatsapp_admin"));
   const socials = Array.isArray(contact.social_links) ? contact.social_links.flatMap((value) => {
     const social = settingObject(value);
     const label = settingText(social.label);

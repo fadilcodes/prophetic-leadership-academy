@@ -6,7 +6,7 @@ import Link from "next/link";
 import { QrisDownload } from "@/components/informasi/QrisDownload";
 import { getPublicSettings } from "@/lib/public-content";
 import { getPublicImageUrl } from "@/lib/public-url";
-import { settingText, whatsappLink, whatsappNumber } from "@/lib/site-information";
+import { officialWhatsappNumber, settingText, whatsappLink } from "@/lib/site-information";
 
 export const metadata: Metadata = {
   title: "Donasi Dakwah",
@@ -30,7 +30,7 @@ const steps = [
 export default async function DonationPage() {
   const settings = await getPublicSettings("qris_image_url", "whatsapp_admin", "donation_content");
   const imageUrl = getPublicImageUrl(settings.get("qris_image_url"));
-  const number = whatsappNumber(settings.get("whatsapp_admin")) ?? whatsappNumber(process.env.ADMIN_WHATSAPP_NUMBER);
+  const number = officialWhatsappNumber(settings.get("whatsapp_admin"));
   const overview = settingText(settings.get("donation_content")) ||
     "Dukungan Anda membantu PLA menyiapkan materi edukasi, menyelenggarakan kajian, dan mendampingi komunitas dakwah. Donasi dilakukan melalui QRIS dengan nominal pilihan Anda.";
 

@@ -1,4 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
+
+import plaLogo from "@/public/images/logo-pla.webp";
 
 import { donationLink, primaryNavigation } from "./navigation";
 
@@ -8,8 +11,13 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
         <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr]">
           <section>
-            <h2 className="text-2xl font-bold text-primary-foreground">
-              Prophetic Leadership Academy
+            <h2>
+              <Image
+                src={plaLogo}
+                alt="Prophetic Leadership Academy"
+                sizes="224px"
+                className="h-auto w-56 max-w-full"
+              />
             </h2>
             <p className="mt-3 max-w-sm leading-relaxed">
               Akademi yang mengembangkan kepemimpinan profetik melalui pendidikan

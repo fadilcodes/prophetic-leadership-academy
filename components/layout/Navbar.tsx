@@ -1,5 +1,8 @@
 import { Menu } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+
+import plaLogo from "@/public/images/logo-pla-dark.webp";
 
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
@@ -14,27 +17,14 @@ export function Navbar() {
         <Link
           href="/"
           aria-label="Prophetic Leadership Academy, beranda"
-          className="inline-flex shrink-0 items-center gap-2 rounded-md text-primary"
+          className="inline-flex shrink-0 items-center rounded-md py-1"
         >
-          <svg
-            aria-hidden="true"
-            className="size-8 shrink-0"
-            viewBox="0 0 32 32"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M5 28V16C5 10.5 10 8.5 16 3c6 5.5 11 7.5 11 13v12H5Z" />
-            <path d="M10 28V17c0-3 2.5-4.5 6-7.5 3.5 3 6 4.5 6 7.5v11" />
-          </svg>
-          <span className="text-2xl leading-none font-bold tracking-tight">PLA</span>
-          <span aria-hidden="true" className="mx-0.5 h-8 w-px bg-primary/25" />
-          <span className="text-xs leading-tight font-semibold">
-            Prophetic<br />
-            Leadership Academy
-          </span>
+          <Image
+            src={plaLogo}
+            alt=""
+            sizes="(min-width: 640px) 192px, 160px"
+            className="h-auto w-40 sm:w-48"
+          />
         </Link>
 
         <nav aria-label="Navigasi utama" className="hidden items-center gap-5 lg:flex xl:gap-8">
