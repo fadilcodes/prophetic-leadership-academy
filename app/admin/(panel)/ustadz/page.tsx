@@ -1,3 +1,4 @@
+import { ProfilePhotoField } from "@/components/admin/ProfilePhotoField";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 
 import Link from "next/link";
@@ -18,12 +19,12 @@ export default async function UstadzAdmin({ searchParams }: PageProps<"/admin/us
       .order("name").order("id").range((page - 1) * pageSize, page * pageSize - 1),
     edit ? db.from("ustadz_profiles").select("*").eq("id", edit).maybeSingle() : null,
   ]);
-  if (profiles.error || detail?.error) throw new Error("Profil ustadz belum dapat dimuat.");
+  if (profiles.error || detail?.error) throw new Error("Profil Islamic Educator belum dapat dimuat.");
   const item = detail?.data;
 
   return (
     <>
-      <h1 className="text-4xl">Jejaring Ustadz</h1>
+      <h1 className="text-4xl">Islamic Educator</h1>
       <Notice params={params} />
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_360px]">
         <section className="min-w-0">
@@ -48,6 +49,7 @@ export default async function UstadzAdmin({ searchParams }: PageProps<"/admin/us
             <Field name="name" label="Nama" value={item?.name} maxLength={150} required />
             <Field name="title" label="Gelar atau peran" value={item?.title} maxLength={180} required />
             <Field name="bio" label="Biografi" value={item?.bio} maxLength={20_000} area required />
+            <ProfilePhotoField value={item?.photo_url} />
             <Field name="photo_url" label="URL foto" value={item?.photo_url} maxLength={2048} />
             <Field name="expertise_tags" label="Tag keahlian (satu per baris)" value={item?.expertise_tags.join("\n")} maxLength={20_000} area rows={3} />
             <Checkbox name="is_active" label="Tampilkan profil" checked={item?.is_active ?? true} />

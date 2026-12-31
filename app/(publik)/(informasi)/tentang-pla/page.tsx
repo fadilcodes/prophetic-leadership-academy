@@ -1,10 +1,9 @@
-import { BookOpen, Compass, UserRound } from "lucide-react";
+import { BookOpen, Compass } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
 import { getPublicSettings } from "@/lib/public-content";
-import { getPublicImageUrl } from "@/lib/public-url";
+import { ProfilePhoto } from "@/components/informasi/ProfilePhoto";
 import { settingList, settingObject, settingText } from "@/lib/site-information";
 
 export const metadata: Metadata = {
@@ -19,15 +18,15 @@ const defaultMission = [
   "Membiasakan musyawarah, refleksi, dan pelayanan dalam praktik kepemimpinan.",
 ];
 
-const defaultValues = [
-  { title: "Amanah", description: "Menjaga tanggung jawab dan menepati kesepakatan, termasuk dalam keputusan sehari-hari." },
-  { title: "Keteladanan", description: "Menerjemahkan nilai yang dipelajari menjadi perilaku yang bisa ditiru." },
-  { title: "Musyawarah", description: "Mendengar dengan saksama dan memberi ruang bagi orang lain untuk ikut menentukan keputusan." },
-  { title: "Pelayanan", description: "Mengukur kepemimpinan dari manfaat yang benar-benar dirasakan oleh orang lain." },
+const coreValues = [
+  { title: "Fathonah (Bijaksana)", description: "Mencari akar masalah dan menimbang dampak sebelum mengambil keputusan." },
+  { title: "Amanah (Tanggung Jawab)", description: "Menuntaskan tugas dan menjaga hak orang lain." },
+  { title: "Shiddiq (Jujur)", description: "Menyampaikan kebenaran apa adanya dan berani mengakui kesalahan." },
+  { title: "Tabligh (Komunikatif)", description: "Menjelaskan dengan jelas dan santun, serta mau mendengar." },
 ];
 
 export default async function AboutPage() {
-  const settings = await getPublicSettings("about_content", "vision_mission", "core_values", "founder_profile");
+  const settings = await getPublicSettings("about_content", "vision_mission", "founder_profile");
   const about = settings.get("about_content");
   const visionMission = settingObject(settings.get("vision_mission"));
   const founder = settingObject(settings.get("founder_profile"));
@@ -36,16 +35,9 @@ export default async function AboutPage() {
   const vision = settingText(visionMission.vision) || "Menumbuhkan pemimpin berakhlak yang tangguh, adaptif, dan membawa manfaat bagi masyarakat.";
   const mission = settingList(visionMission.mission);
   const missionText = settingText(visionMission.mission);
-  const values = settings.get("core_values") ?? visionMission.core_values;
-  const coreValues = Array.isArray(values) ? values.flatMap((value) => {
-    const item = settingObject(value);
-    const title = settingText(item.title) || settingText(value);
-    return title ? [{ title, description: settingText(item.description) }] : [];
-  }) : [];
   const founderName = settingText(founder.name);
   const founderTitle = settingText(founder.title) || "Pendiri PLA";
   const founderBio = settingText(founder.bio);
-  const founderPhoto = getPublicImageUrl(founder.photo_url);
 
   return (
     <>
@@ -77,7 +69,7 @@ export default async function AboutPage() {
       <section aria-labelledby="pla-values" className="mt-12">
         <h2 id="pla-values" className="text-3xl tracking-tight">Nilai-Nilai Utama</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {(coreValues.length ? coreValues : defaultValues).map(({ title, description }, index) => (
+          {coreValues.map(({ title, description }, index) => (
             <article key={index} className="rounded-2xl border bg-card p-5">
               <span aria-hidden="true" className="mb-3 block h-px w-8 bg-accent" />
               <h3 className="text-xl">{title}</h3>
@@ -89,11 +81,9 @@ export default async function AboutPage() {
 
       <section aria-labelledby="pla-founder" className="mt-12">
         <h2 id="pla-founder" className="text-3xl tracking-tight">Profil Founder</h2>
-        <div className="mt-5 flex flex-col gap-6 rounded-2xl border bg-card p-5 sm:flex-row sm:items-center sm:p-7">
+        <div className="mt-5 flex flex-col gap-6 rounded-2xl border bg-card p-5 sm:flex-row sm:items-start sm:p-7">
           <div className="relative grid aspect-square w-full max-w-44 shrink-0 place-items-center overflow-hidden rounded-xl bg-secondary text-primary">
-            {founderPhoto ? (
-              <Image src={founderPhoto} alt={founderName || "Pendiri PLA"} fill sizes="176px" unoptimized={!founderPhoto.startsWith("/")} className="object-cover" />
-            ) : <UserRound aria-hidden="true" className="size-16 opacity-65" strokeWidth={1.2} />}
+            <ProfilePhoto value={founder.photo_url} name={founderName || "Pendiri PLA"} />
           </div>
           <div>
             <h3 className="text-2xl">{founderName || founderTitle}</h3>

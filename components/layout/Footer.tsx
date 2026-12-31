@@ -20,8 +20,7 @@ export function Footer() {
               />
             </h2>
             <p className="mt-3 max-w-sm leading-relaxed">
-              Akademi yang mengembangkan kepemimpinan profetik melalui pendidikan
-              dan dakwah yang berpijak pada nilai-nilai Islam.
+              Akademi sebagai ruang belajar dan bertumbuh melalui pendidikan, dakwah, dan pengembangan diri yang berlandaskan nilai-nilai Islam serta meneladani nilai-nilai kepemimpinan profetik.
             </p>
           </section>
 

@@ -8,7 +8,7 @@ import { RegistrationForm } from "@/components/program/RegistrationForm";
 import {
   formatProgramPrice, formatProgramSchedule, getPublicProgram, programCategoryImages, programStatusLabels,
 } from "@/lib/public-content";
-import { getPublicImageUrl } from "@/lib/public-url";
+import { getProfilePhotoUrl, getPublicImageUrl } from "@/lib/public-url";
 
 export default async function ProgramPage({ params }: PageProps<"/program/[slug]">) {
   const { slug } = await params;
@@ -23,7 +23,7 @@ export default async function ProgramPage({ params }: PageProps<"/program/[slug]
     ? detail.syllabus.filter((topic): topic is string => typeof topic === "string" && topic.trim().length > 0)
     : [];
   const speaker = detail?.ustadz_profiles;
-  const speakerPhoto = getPublicImageUrl(speaker?.photo_url);
+  const speakerPhoto = getProfilePhotoUrl(speaker?.photo_url);
   const poster = getPublicImageUrl(program.poster_url);
   const image = poster ?? programCategoryImages[program.category];
   const price = formatProgramPrice(program);
@@ -86,7 +86,7 @@ export default async function ProgramPage({ params }: PageProps<"/program/[slug]
           )}
           {speaker && (
             <section className="mt-8">
-              <h2 className="text-2xl">Ustadz pemateri</h2>
+              <h2 className="text-2xl">Islamic Educator</h2>
               <div className="mt-3 flex items-start gap-4 rounded-2xl border bg-card p-5">
                 {speakerPhoto && (
                   <Image src={speakerPhoto} alt="" width={64} height={64} unoptimized={!speakerPhoto.startsWith("/")}

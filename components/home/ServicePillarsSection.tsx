@@ -3,7 +3,7 @@ import Link from "next/link";
 
 const pillars = [
   { icon: BookOpen, title: "Pelatihan & Kajian", description: "Belajar kepemimpinan Islam.", href: "/program" },
-  { icon: UsersRound, title: "Jejaring Ustadz", description: "Pengajar untuk kegiatan Anda.", href: "/ustadz" },
+  { icon: UsersRound, title: "Islamic Educator", description: "Pengajar untuk kegiatan Anda.", href: "/ustadz" },
   { icon: ShoppingBag, title: "Merchandise", description: "Belanja sambil mendukung dakwah.", href: "/merchandise" },
   { icon: HandHeart, title: "Donasi Dakwah", description: "Bersama memperluas manfaat.", href: "/donasi" },
 ] as const;

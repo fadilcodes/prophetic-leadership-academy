@@ -3,7 +3,7 @@ export const primaryNavigation = [
   { label: "Tentang PLA", href: "/tentang-pla" },
   { label: "Program", href: "/program" },
   { label: "Edukasi", href: "/edukasi" },
-  { label: "Ustadz", href: "/ustadz" },
+  { label: "Islamic Educator", href: "/ustadz" },
   { label: "Merchandise", href: "/merchandise" },
 ] as const;
 

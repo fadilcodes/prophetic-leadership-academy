@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/admin/auth";
 import {
   databaseErrorCode, finishMutation, formLines, formText, imageField, integerField, mutationFailed, queryChoice, slugField, validId,
 } from "@/lib/admin/forms";
+import { uploadProfilePhoto } from "@/lib/admin/media";
 import { getPublicImageUrl } from "@/lib/public-url";
 
 const articlePaths = ["/", "/edukasi", "/edukasi/[slug]"];
@@ -98,7 +99,8 @@ export async function saveUstadz(form: FormData) {
   const photo_url = imageField(form, "photo_url");
   if ((form.has("id") && !id) || !name || !title || !bio || photo_url === undefined) mutationFailed(path, "invalid", id);
 
-  const values = { name, title, bio, photo_url, expertise_tags: formLines(form, "expertise_tags"), is_active: form.get("is_active") === "on" };
+  const uploadedPhoto = await uploadProfilePhoto(db, form, "educators", path, id);
+  const values = { name, title, bio, photo_url: uploadedPhoto ?? photo_url, expertise_tags: formLines(form, "expertise_tags"), is_active: form.get("is_active") === "on" };
   const query = id ? db.from("ustadz_profiles").update(values).eq("id", id) : db.from("ustadz_profiles").insert(values);
   const { error, data } = await query.select("id").maybeSingle();
   if (error) mutationFailed(path, databaseErrorCode(error), id);

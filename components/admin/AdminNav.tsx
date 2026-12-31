@@ -8,7 +8,7 @@ const links = [
   ["/admin", "Dashboard", LayoutDashboard],
   ["/admin/artikel", "Artikel", BookOpen],
   ["/admin/program", "Program & Pendaftar", CalendarDays],
-  ["/admin/ustadz", "Jejaring Ustadz", Users],
+  ["/admin/ustadz", "Islamic Educator", Users],
   ["/admin/produk", "Produk Merchandise", Boxes],
   ["/admin/pesanan", "Pesanan & Pengiriman", Truck],
   ["/admin/pengaturan", "Pengaturan Website", Settings],

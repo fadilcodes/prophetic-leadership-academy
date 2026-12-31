@@ -4,19 +4,8 @@ import { randomUUID } from "node:crypto";
 
 import { requireAdmin } from "@/lib/admin/auth";
 import { finishMutation, formLines, formText, imageField, mutationFailed } from "@/lib/admin/forms";
+import { bucket, getImageExtension, uploadProfilePhoto } from "@/lib/admin/media";
 import { settingObject, whatsappNumber } from "@/lib/site-information";
-
-const bucket = "pla-public-media";
-const maxImageBytes = 2 * 1024 * 1024;
-
-async function getImageExtension(file: File) {
-  if (file.size > maxImageBytes) return null;
-  const bytes = Buffer.from(await file.slice(0, 12).arrayBuffer());
-  if (file.type === "image/png" && bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) return "png";
-  if (file.type === "image/jpeg" && bytes.subarray(0, 3).equals(Buffer.from([255, 216, 255]))) return "jpg";
-  if (file.type === "image/webp" && bytes.toString("ascii", 0, 4) === "RIFF" && bytes.toString("ascii", 8, 12) === "WEBP") return "webp";
-  return null;
-}
 
 export async function saveSettings(form: FormData) {
   const db = await requireAdmin();
@@ -33,13 +22,14 @@ export async function saveSettings(form: FormData) {
     .select("key, value").in("key", ["about_content", "vision_mission", "founder_profile"]);
   if (current.error) mutationFailed(path, "database");
   const settings = new Map(current.data.map((row) => [row.key, row.value]));
+  const founderPhoto = await uploadProfilePhoto(db, form, "founder", path);
   const rows = [
     { key: "about_content", value: { ...settingObject(settings.get("about_content")), content: about } },
     { key: "vision_mission", value: { ...settingObject(settings.get("vision_mission")), vision, mission } },
     { key: "founder_profile", value: {
       ...settingObject(settings.get("founder_profile")),
       name: formText(form, "founder_name", 150), title: formText(form, "founder_title", 180),
-      bio: formText(form, "founder_bio"), photo_url: photo,
+      bio: formText(form, "founder_bio"), photo_url: founderPhoto ?? photo,
     } },
     { key: "whatsapp_admin", value: whatsapp ?? "" },
   ];

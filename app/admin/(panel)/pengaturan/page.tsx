@@ -1,3 +1,4 @@
+import { ProfilePhotoField } from "@/components/admin/ProfilePhotoField";
 import { SubmitButton } from "@/components/ui/SubmitButton";
 
 import Image from "next/image";
@@ -36,6 +37,7 @@ export default async function SettingsAdmin({ searchParams }: PageProps<"/admin/
             <Field name="founder_name" label="Nama founder" value={settingText(founder.name)} maxLength={150} />
             <Field name="founder_title" label="Jabatan" value={settingText(founder.title)} maxLength={180} />
           </div>
+          <ProfilePhotoField value={settingText(founder.photo_url)} />
           <Field name="founder_photo" label="URL foto founder" value={settingText(founder.photo_url)} maxLength={2048} />
           <Field name="founder_bio" label="Biografi founder" value={settingText(founder.bio)} area maxLength={20_000} />
         </section>

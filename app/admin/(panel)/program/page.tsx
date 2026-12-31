@@ -58,7 +58,7 @@ export default async function ProgramsAdmin({ searchParams }: PageProps<"/admin/
               <SelectField name="category" label="Kategori" value={item?.category} options={toOptions(["Pelatihan", "Kajian", "Pendampingan"])} />
               <SelectField name="mode" label="Mode" value={item?.mode} options={toOptions(["Online", "Offline"])} />
             </div>
-            <SelectField name="ustadz_id" label="Ustadz pemateri" value={item?.ustadz_id} options={[
+            <SelectField name="ustadz_id" label="Islamic Educator" value={item?.ustadz_id} options={[
               { value: "", label: "Belum ditetapkan" }, ...speakers.data.map(({ id, name }) => ({ value: id, label: name })),
             ]} />
             <Field name="schedule_date" label="Jadwal (WIB)" value={schedule} type="datetime-local" required />

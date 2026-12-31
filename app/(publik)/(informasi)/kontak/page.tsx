@@ -1,4 +1,4 @@
-import { Building2, GraduationCap, Mail, MapPin, MessageCircle, UsersRound } from "lucide-react";
+import { GraduationCap, Instagram, Mail, MapPin, MessageCircle, UsersRound, Youtube } from "lucide-react";
 import type { Metadata } from "next";
 
 import { getContactInformation, whatsappLink } from "@/lib/site-information";
@@ -58,34 +58,30 @@ export default async function ContactPage() {
             <Mail aria-hidden="true" className="size-5 shrink-0 text-primary" />
             <div className="min-w-0">
               <p className="font-bold text-primary">Email</p>
-              {contact.email ? (
-                <a href={`mailto:${encodeURIComponent(contact.email).replace("%40", "@")}`} className="mt-1 inline-block break-all underline underline-offset-4">{contact.email}</a>
-              ) : <p className="mt-1 text-muted-foreground">Belum tersedia</p>}
+              <p className="mt-1 wrap-anywhere text-muted-foreground">propheticleadershipacademy@gmail.com</p>
             </div>
           </div>
           <div className="flex min-w-0 gap-3">
             <MapPin aria-hidden="true" className="size-5 shrink-0 text-primary" />
             <div>
               <p className="font-bold text-primary">Alamat</p>
-              <p className="mt-1 whitespace-pre-line text-muted-foreground">{contact.address || "Belum tersedia"}</p>
-              {contact.mapsUrl && (
-                <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">
-                  Buka peta
-                </a>
-              )}
+              <p className="mt-1 text-muted-foreground">JL. Johar I No 124 RT 04 RW 015 Perumahan Margahayu Jaya Bekasi Timur</p>
             </div>
           </div>
-          <div className="flex min-w-0 gap-3">
-            <Building2 aria-hidden="true" className="size-5 shrink-0 text-primary" />
-            <div>
-              <p className="font-bold text-primary">Media Sosial</p>
-              {contact.socials.length ? (
-                <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-2">
-                  {contact.socials.map(({ label, url }, index) => (
-                    <li key={index}><a href={url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{label}</a></li>
-                  ))}
-                </ul>
-              ) : <p className="mt-1 text-muted-foreground">Belum tersedia</p>}
+          <div className="min-w-0">
+            <p className="font-bold text-primary">Media Sosial</p>
+            <div className="mt-2 flex items-start gap-3">
+              <Instagram aria-hidden="true" className="size-5 shrink-0 text-primary" />
+              <a href="https://www.instagram.com/propheticleadershipacademy/" aria-label="Instagram @propheticleadershipacademy" className="min-w-0 wrap-anywhere underline underline-offset-4">
+                @propheticleadershipacademy
+              </a>
+            </div>
+            <div className="mt-3 flex items-start gap-3">
+              <Youtube aria-hidden="true" className="size-5 shrink-0 text-primary" />
+              <div>
+                <p className="font-bold text-primary">YouTube</p>
+                <p className="mt-1 text-muted-foreground">Prophetic Leadership Academy</p>
+              </div>
             </div>
           </div>
         </address>
